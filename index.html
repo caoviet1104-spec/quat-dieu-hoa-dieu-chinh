@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html class="dark" lang="vi">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>EXTREME FAN - Quạt Siêu Đa Năng Đeo Thắt Lưng</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,600;0,700;0,900;1,900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@700,1&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #080c14;
+    --bg-card: #0d1826;
+    --bg-card2: #111c2e;
+    --orange: #fe6b00;
+    --orange-dim: rgba(254,107,0,0.15);
+    --orange-glow: rgba(254,107,0,0.35);
+    --white: #e8eaf0;
+    --muted: #8a96ab;
+    --border: rgba(255,255,255,0.08);
+    --border-orange: rgba(254,107,0,0.4);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Be Vietnam Pro', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* ── Custom cursor ── */
+  #cursor { position: fixed; width: 12px; height: 12px; background: var(--orange); border-radius: 50%; pointer-events: none; z-index: 9999; transform: translate(-50%,-50%); transition: transform .1s, width .2s, height .2s, opacity .2s; mix-blend-mode: screen; }
+  #cursor-ring { position: fixed; width: 40px; height: 40px; border: 1.5px solid var(--orange); border-radius: 50%; pointer-events: none; z-index: 9998; transform: translate(-50%,-50%); transition: all .15s ease; opacity: .5; }
+  body:hover #cursor { opacity: 1; }
+
+  /* ── Noise overlay ── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    opacity: .025; pointer-events: none;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 500;
+    background: rgba(8,12,20,0.6);
+    backdrop-filter: blur(24px);
+    border-bottom: 1px solid var(--border);
+    transition: background .3s;
+  }
+  .nav-inner { max-width: 1280px; margin: 0 auto; padding: 18px 32px; display: flex; align-items: center; justify-content: space-between; }
+  .nav-logo { font-size: 22px; font-weight: 900; font-style: italic; letter-spacing: -.03em; color: #fff; text-decoration: none; }
+  .nav-logo span { color: var(--orange); }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 600; letter-spacing: .05em; transition: color .2s; position: relative; }
+  .nav-links a::after { content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px; background: var(--orange); transition: width .3s; }
+  .nav-links a:hover { color: #fff; }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cta { background: var(--orange); color: #fff; padding: 10px 24px; border-radius: 8px; font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; border: none; cursor: none; transition: transform .2s, box-shadow .2s; box-shadow: 0 0 0 rgba(254,107,0,0); }
+  .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 32px var(--orange-glow); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh; display: flex; align-items: center;
+    padding: 120px 32px 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero-bg-orb {
+    position: absolute; border-radius: 50%; filter: blur(100px); pointer-events: none; animation: orbFloat 8s ease-in-out infinite;
+  }
+  .orb1 { width: 600px; height: 600px; background: radial-gradient(circle, rgba(254,107,0,.12) 0%, transparent 70%); top: -100px; right: -100px; animation-delay: 0s; }
+  .orb2 { width: 400px; height: 400px; background: radial-gradient(circle, rgba(50,100,200,.1) 0%, transparent 70%); bottom: 0; left: -100px; animation-delay: -4s; }
+  @keyframes orbFloat { 0%,100% { transform: translate(0,0) scale(1); } 50% { transform: translate(30px,-40px) scale(1.05); } }
+
+  /* Grid lines BG */
+  .hero-grid {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+    animation: gridPulse 4s ease-in-out infinite;
+  }
+  @keyframes gridPulse { 0%,100% { opacity: .4; } 50% { opacity: .7; } }
+
+  .hero-inner { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; position: relative; z-index: 1; }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--orange-dim); border: 1px solid var(--border-orange);
+    padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--orange);
+    margin-bottom: 24px;
+    animation: fadeSlideUp .6s ease both;
+  }
+  .hero-badge-dot { width: 6px; height: 6px; background: var(--orange); border-radius: 50%; animation: blink 1.5s ease-in-out infinite; }
+  @keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: .2; } }
+
+  .hero-title {
+    font-size: clamp(48px, 6vw, 80px); font-weight: 900; line-height: 1.05; letter-spacing: -.03em; color: #fff;
+    animation: fadeSlideUp .7s .1s ease both;
+  }
+  .hero-title .accent { color: var(--orange); position: relative; }
+  .hero-title .accent::after {
+    content: '';
+    position: absolute; bottom: 4px; left: 0; width: 100%; height: 3px;
+    background: var(--orange); border-radius: 2px;
+    transform: scaleX(0); transform-origin: left;
+    animation: lineReveal 1s .8s ease forwards;
+  }
+  @keyframes lineReveal { to { transform: scaleX(1); } }
+
+  .hero-sub { font-size: 18px; line-height: 1.7; color: var(--muted); max-width: 480px; margin-top: 20px; animation: fadeSlideUp .7s .2s ease both; }
+
+  .hero-actions { display: flex; align-items: center; gap: 16px; margin-top: 36px; animation: fadeSlideUp .7s .3s ease both; }
+  .btn-primary { background: var(--orange); color: #fff; padding: 14px 32px; border-radius: 10px; font-size: 14px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; border: none; cursor: none; transition: all .3s; position: relative; overflow: hidden; }
+  .btn-primary::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, rgba(255,255,255,.15) 0%, transparent 50%); opacity: 0; transition: opacity .3s; }
+  .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 16px 48px var(--orange-glow); }
+  .btn-primary:hover::after { opacity: 1; }
+
+  .hero-chip { display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,.06); border: 1px solid var(--border); padding: 10px 18px; border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--white); backdrop-filter: blur(10px); }
+  .hero-chip .material-symbols-outlined { color: var(--orange); font-size: 18px; animation: spin 4s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* Stats row */
+  .hero-stats { display: flex; gap: 32px; margin-top: 40px; animation: fadeSlideUp .7s .4s ease both; }
+  .stat { display: flex; flex-direction: column; }
+  .stat-num { font-size: 28px; font-weight: 900; color: #fff; letter-spacing: -.02em; }
+  .stat-num span { color: var(--orange); }
+  .stat-label { font-size: 12px; color: var(--muted); font-weight: 600; letter-spacing: .05em; text-transform: uppercase; margin-top: 2px; }
+  .stat-divider { width: 1px; background: var(--border); }
+
+  /* Product image side */
+  .hero-visual { position: relative; display: flex; justify-content: center; align-items: center; animation: fadeSlideUp .8s .2s ease both; }
+  .hero-visual::before {
+    content: ''; position: absolute; width: 400px; height: 400px;
+    background: radial-gradient(circle, var(--orange-glow) 0%, transparent 65%);
+    filter: blur(60px); z-index: 0; animation: pulseGlow 3s ease-in-out infinite;
+  }
+  @keyframes pulseGlow { 0%,100% { opacity: .6; transform: scale(1); } 50% { opacity: 1; transform: scale(1.1); } }
+
+  .hero-img-wrap {
+    position: relative; z-index: 1;
+    border-radius: 20px; overflow: hidden;
+    border: 1px solid rgba(255,255,255,.1);
+    background: linear-gradient(135deg, #0d1826, #080c14);
+    box-shadow: 0 40px 100px rgba(0,0,0,.6), 0 0 60px var(--orange-dim);
+    animation: float 6s ease-in-out infinite;
+  }
+  @keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-16px); } }
+  .hero-img-wrap img { width: 100%; max-width: 500px; display: block; }
+
+  /* Rotating badge on image */
+  .badge-rotating {
+    position: absolute; bottom: -20px; right: -20px; z-index: 2;
+    width: 100px; height: 100px;
+  }
+  .badge-rotating svg { animation: rotateBadge 12s linear infinite; }
+  @keyframes rotateBadge { to { transform: rotate(360deg); } }
+  .badge-center { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 900; color: var(--orange); text-align: center; line-height: 1.2; }
+
+  @keyframes fadeSlideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ── SCROLL INDICATOR ── */
+  .scroll-ind { position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; z-index: 1; animation: fadeSlideUp 1s .8s both; }
+  .scroll-ind span { font-size: 11px; letter-spacing: .15em; text-transform: uppercase; color: var(--muted); }
+  .scroll-line { width: 1px; height: 40px; background: linear-gradient(to bottom, var(--orange), transparent); animation: scrollPulse 1.5s ease-in-out infinite; }
+  @keyframes scrollPulse { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+
+  /* ── MARQUEE ── */
+  .marquee-wrap { background: var(--orange); overflow: hidden; padding: 12px 0; position: relative; z-index: 1; }
+  .marquee-track { display: flex; gap: 0; animation: marqueeScroll 20s linear infinite; white-space: nowrap; }
+  .marquee-item { font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #fff; padding: 0 32px; display: flex; align-items: center; gap: 16px; }
+  .marquee-dot { width: 4px; height: 4px; background: rgba(255,255,255,.6); border-radius: 50%; }
+  @keyframes marqueeScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* ── FEATURES ── */
+  #features { padding: 120px 32px; position: relative; }
+  .section-label { font-size: 12px; font-weight: 700; letter-spacing: .15em; text-transform: uppercase; color: var(--orange); margin-bottom: 16px; }
+  .section-title { font-size: clamp(36px, 4vw, 56px); font-weight: 900; letter-spacing: -.02em; line-height: 1.1; color: #fff; }
+  .section-sub { font-size: 18px; color: var(--muted); line-height: 1.7; max-width: 560px; margin-top: 16px; }
+
+  .features-header { max-width: 1280px; margin: 0 auto 64px; }
+
+  .features-grid { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+  .feat-card {
+    background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-card2) 100%);
+    border: 1px solid var(--border);
+    border-radius: 20px; padding: 40px 36px;
+    position: relative; overflow: hidden;
+    transition: transform .4s, box-shadow .4s, border-color .4s;
+    opacity: 0; transform: translateY(40px);
+  }
+  .feat-card.visible { animation: cardReveal .6s ease forwards; }
+  @keyframes cardReveal { to { opacity: 1; transform: translateY(0); } }
+  .feat-card::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(circle at 30% 30%, var(--orange-dim) 0%, transparent 60%);
+    opacity: 0; transition: opacity .4s;
+  }
+  .feat-card:hover { transform: translateY(-8px) scale(1.02); box-shadow: 0 32px 80px rgba(0,0,0,.5), 0 0 40px var(--orange-dim); border-color: var(--border-orange); }
+  .feat-card:hover::before { opacity: 1; }
+
+  .feat-icon {
+    width: 64px; height: 64px; border-radius: 16px;
+    background: var(--orange-dim); border: 1px solid var(--border-orange);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 28px; position: relative; z-index: 1;
+    transition: transform .3s, box-shadow .3s;
+  }
+  .feat-card:hover .feat-icon { transform: rotate(-8deg) scale(1.1); box-shadow: 0 8px 24px var(--orange-glow); }
+  .feat-icon .material-symbols-outlined { color: var(--orange); font-size: 28px; }
+  .feat-title { font-size: 24px; font-weight: 800; color: #fff; margin-bottom: 14px; position: relative; z-index: 1; }
+  .feat-desc { font-size: 15px; line-height: 1.7; color: var(--muted); position: relative; z-index: 1; }
+
+  /* Featured large card */
+  .feat-card.large { grid-column: span 2; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; }
+  .feat-card.large .feat-visual { position: relative; display: flex; justify-content: center; }
+  .feat-card.large .feat-visual::after { content: ''; position: absolute; width: 200px; height: 200px; background: radial-gradient(circle, var(--orange-glow), transparent 70%); filter: blur(40px); z-index: 0; animation: pulseGlow 3s ease-in-out infinite; }
+
+  /* ── SPECS ── */
+  #specs { padding: 120px 32px; background: linear-gradient(180deg, var(--bg) 0%, #0a0f1a 100%); }
+  .specs-wrap { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+  .spec-list { margin-top: 40px; display: flex; flex-direction: column; gap: 0; }
+  .spec-item {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 20px 0; border-bottom: 1px solid var(--border);
+    opacity: 0; transform: translateX(-20px);
+    transition: all .4s;
+  }
+  .spec-item.visible { opacity: 1; transform: none; }
+  .spec-item:hover .spec-bar-fill { filter: brightness(1.3); }
+  .spec-key { font-size: 14px; color: var(--muted); font-weight: 600; }
+  .spec-val { font-size: 16px; color: #fff; font-weight: 700; }
+  .spec-val .unit { font-size: 13px; color: var(--orange); margin-left: 4px; }
+
+  /* Animated progress bars */
+  .spec-bar-wrap { width: 100%; height: 3px; background: var(--border); border-radius: 2px; margin-top: 8px; overflow: hidden; }
+  .spec-bar-fill { height: 100%; background: linear-gradient(90deg, var(--orange), #ff9a00); border-radius: 2px; width: 0; transition: width 1.2s ease; }
+
+  .specs-visual { position: relative; }
+  .specs-img { width: 100%; border-radius: 20px; border: 1px solid var(--border); box-shadow: 0 40px 100px rgba(0,0,0,.5); }
+  .specs-badge {
+    position: absolute; top: 20px; left: 20px;
+    background: rgba(8,12,20,.9); border: 1px solid var(--border-orange);
+    border-radius: 12px; padding: 14px 20px;
+    backdrop-filter: blur(20px);
+    animation: floatBadge 4s ease-in-out infinite;
+  }
+  @keyframes floatBadge { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+  .specs-badge-num { font-size: 28px; font-weight: 900; color: var(--orange); line-height: 1; }
+  .specs-badge-label { font-size: 11px; color: var(--muted); font-weight: 700; letter-spacing: .08em; text-transform: uppercase; margin-top: 4px; }
+
+  /* ── USE CASES ── */
+  #usecases { padding: 120px 32px; }
+  .usecases-header { max-width: 1280px; margin: 0 auto 64px; text-align: center; }
+  .usecases-grid { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .usecase-card {
+    border-radius: 16px; overflow: hidden; position: relative;
+    aspect-ratio: 3/4; display: flex; align-items: flex-end;
+    border: 1px solid var(--border);
+    opacity: 0; transform: scale(.95);
+    transition: all .5s;
+    cursor: none;
+  }
+  .usecase-card.visible { opacity: 1; transform: scale(1); }
+  .usecase-card:hover { transform: scale(1.03); box-shadow: 0 24px 64px rgba(0,0,0,.5); border-color: var(--border-orange); }
+  .uc-bg { position: absolute; inset: 0; z-index: 0; transition: transform .6s; }
+  .usecase-card:hover .uc-bg { transform: scale(1.08); }
+  .uc-bg-1 { background: linear-gradient(135deg, #1a3a1a 0%, #0a1a0a 100%); }
+  .uc-bg-2 { background: linear-gradient(135deg, #1a1a3a 0%, #0a0a1a 100%); }
+  .uc-bg-3 { background: linear-gradient(135deg, #3a1a1a 0%, #1a0a0a 100%); }
+  .uc-bg-4 { background: linear-gradient(135deg, #2a1a3a 0%, #1a0a2a 100%); }
+  .uc-icon { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -65%); z-index: 1; font-size: 64px; color: rgba(255,255,255,.15); transition: transform .4s, color .4s; }
+  .usecase-card:hover .uc-icon { transform: translate(-50%, -70%) scale(1.1); color: rgba(254,107,0,.3); }
+  .uc-content { position: relative; z-index: 2; padding: 24px; background: linear-gradient(to top, rgba(0,0,0,.9) 0%, transparent 100%); width: 100%; }
+  .uc-label { font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--orange); margin-bottom: 6px; }
+  .uc-title { font-size: 18px; font-weight: 800; color: #fff; }
+
+  /* ── TESTIMONIALS ── */
+  #reviews { padding: 120px 32px; background: #080c14; }
+  .reviews-header { max-width: 1280px; margin: 0 auto 64px; }
+  .reviews-grid { max-width: 1280px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .review-card {
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 32px;
+    transition: transform .3s, border-color .3s;
+    opacity: 0; transform: translateY(30px);
+  }
+  .review-card.visible { animation: cardReveal .6s ease forwards; }
+  .review-card:hover { transform: translateY(-4px); border-color: var(--border-orange); }
+  .review-stars { display: flex; gap: 4px; margin-bottom: 16px; }
+  .review-stars span { color: #ffb300; font-size: 16px; }
+  .review-text { font-size: 15px; line-height: 1.8; color: var(--muted); margin-bottom: 24px; font-style: italic; }
+  .review-author { display: flex; align-items: center; gap: 12px; }
+  .review-avatar { width: 40px; height: 40px; border-radius: 50%; background: var(--orange-dim); border: 2px solid var(--border-orange); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px; color: var(--orange); }
+  .review-name { font-weight: 700; font-size: 14px; color: #fff; }
+  .review-role { font-size: 12px; color: var(--muted); }
+
+  /* ── CTA SECTION ── */
+  #cta { padding: 120px 32px; position: relative; overflow: hidden; }
+  .cta-inner {
+    max-width: 900px; margin: 0 auto; text-align: center; position: relative; z-index: 1;
+  }
+  #cta::before {
+    content: ''; position: absolute; width: 800px; height: 800px;
+    background: radial-gradient(circle, var(--orange-dim) 0%, transparent 65%);
+    top: 50%; left: 50%; transform: translate(-50%, -50%);
+    filter: blur(80px);
+    animation: pulseGlow 5s ease-in-out infinite;
+  }
+  .cta-title { font-size: clamp(42px, 5vw, 72px); font-weight: 900; letter-spacing: -.03em; line-height: 1.05; color: #fff; }
+  .cta-sub { font-size: 18px; color: var(--muted); margin: 20px auto 40px; max-width: 500px; line-height: 1.7; }
+  .cta-actions { display: flex; gap: 16px; justify-content: center; }
+  .btn-ghost { background: transparent; border: 1.5px solid rgba(255,255,255,.3); color: #fff; padding: 14px 32px; border-radius: 10px; font-size: 14px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; cursor: none; transition: all .3s; }
+  .btn-ghost:hover { border-color: var(--orange); color: var(--orange); }
+
+  .cta-trust { display: flex; gap: 32px; justify-content: center; margin-top: 48px; }
+  .trust-item { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); font-weight: 600; }
+  .trust-item .material-symbols-outlined { color: var(--orange); font-size: 18px; }
+
+  /* ── FAQ ── */
+  #faq { padding: 120px 32px; }
+  .faq-wrap { max-width: 760px; margin: 0 auto; }
+  .faq-header { margin-bottom: 48px; }
+  .faq-item { border-bottom: 1px solid var(--border); }
+  .faq-q {
+    width: 100%; text-align: left; background: none; border: none; cursor: none;
+    padding: 24px 0; display: flex; justify-content: space-between; align-items: center;
+    font-size: 17px; font-weight: 700; color: #fff; font-family: 'Be Vietnam Pro', sans-serif;
+    transition: color .2s;
+  }
+  .faq-q:hover { color: var(--orange); }
+  .faq-q .material-symbols-outlined { color: var(--orange); transition: transform .3s; font-size: 22px; }
+  .faq-q.open .material-symbols-outlined { transform: rotate(45deg); }
+  .faq-a { max-height: 0; overflow: hidden; transition: max-height .4s ease, padding .3s; font-size: 15px; line-height: 1.8; color: var(--muted); }
+  .faq-a.open { max-height: 200px; padding-bottom: 20px; }
+
+  /* ── FOOTER ── */
+  footer { background: #040608; border-top: 1px solid var(--border); padding: 64px 32px 32px; }
+  .footer-inner { max-width: 1280px; margin: 0 auto; }
+  .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+  .footer-logo { font-size: 24px; font-weight: 900; font-style: italic; color: #fff; margin-bottom: 12px; }
+  .footer-logo span { color: var(--orange); }
+  .footer-desc { font-size: 14px; color: var(--muted); line-height: 1.7; max-width: 260px; }
+  .footer-col h4 { font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 16px; }
+  .footer-col a { display: block; font-size: 14px; color: #6a7585; text-decoration: none; margin-bottom: 10px; transition: color .2s, transform .2s; }
+  .footer-col a:hover { color: var(--orange); transform: translateX(4px); }
+  .footer-bottom { padding-top: 32px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+  .footer-copy { font-size: 13px; color: #4a5568; }
+
+  /* ── ORDER FORM ── */
+  #order { padding: 120px 32px; background: linear-gradient(180deg, #080c14 0%, #0a0f1a 100%); position: relative; overflow: hidden; }
+  #order::before {
+    content: ''; position: absolute; width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(254,107,0,.08) 0%, transparent 65%);
+    top: 50%; left: 50%; transform: translate(-50%, -50%); filter: blur(80px); pointer-events: none;
+  }
+  .order-wrap { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; position: relative; z-index: 1; }
+  .order-info { }
+  .order-product-preview {
+    background: linear-gradient(135deg, var(--bg-card), #0a1020);
+    border: 1px solid var(--border); border-radius: 20px; padding: 32px;
+    margin-top: 36px;
+  }
+  .order-product-name { font-size: 20px; font-weight: 800; color: #fff; margin-bottom: 4px; }
+  .order-product-sub { font-size: 14px; color: var(--muted); margin-bottom: 20px; }
+  .order-price-row { display: flex; align-items: baseline; gap: 12px; margin-bottom: 20px; }
+  .order-price { font-size: 36px; font-weight: 900; color: var(--orange); letter-spacing: -.02em; }
+  .order-price-old { font-size: 18px; color: #4a5568; text-decoration: line-through; }
+  .order-price-badge { background: var(--orange-dim); border: 1px solid var(--border-orange); color: var(--orange); font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; letter-spacing: .06em; }
+  .order-perks { display: flex; flex-direction: column; gap: 10px; }
+  .order-perk { display: flex; align-items: center; gap: 10px; font-size: 14px; color: var(--muted); }
+  .order-perk .material-symbols-outlined { color: var(--orange); font-size: 18px; flex-shrink: 0; }
+
+  /* Form */
+  .order-form-box {
+    background: linear-gradient(135deg, var(--bg-card) 0%, #0a1020 100%);
+    border: 1px solid var(--border); border-radius: 24px; padding: 40px;
+    position: relative; overflow: hidden;
+  }
+  .order-form-box::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--orange), transparent);
+    animation: shimmer 3s ease-in-out infinite;
+  }
+  @keyframes shimmer { 0%,100% { opacity: .4; } 50% { opacity: 1; } }
+
+  .order-form-title { font-size: 24px; font-weight: 800; color: #fff; margin-bottom: 6px; }
+  .order-form-sub { font-size: 14px; color: var(--muted); margin-bottom: 28px; }
+
+  .form-group { margin-bottom: 20px; }
+  .form-label { display: block; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  .form-label .req { color: var(--orange); margin-left: 3px; }
+  .form-input {
+    width: 100%; background: rgba(255,255,255,.04); border: 1.5px solid var(--border);
+    border-radius: 10px; padding: 14px 16px; font-size: 15px; font-weight: 600;
+    color: #fff; font-family: 'Be Vietnam Pro', sans-serif;
+    transition: border-color .3s, box-shadow .3s, background .3s;
+    outline: none;
+  }
+  .form-input::placeholder { color: #3a4455; }
+  .form-input:focus { border-color: var(--orange); background: rgba(254,107,0,.05); box-shadow: 0 0 0 3px rgba(254,107,0,.12); }
+  .form-input:focus + .form-focus-line { transform: scaleX(1); }
+
+  /* Qty stepper */
+  .qty-wrap { display: flex; align-items: center; gap: 0; border: 1.5px solid var(--border); border-radius: 10px; overflow: hidden; background: rgba(255,255,255,.04); transition: border-color .3s; }
+  .qty-wrap:focus-within { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(254,107,0,.12); }
+  .qty-btn {
+    width: 48px; height: 50px; background: rgba(255,255,255,.06); border: none;
+    color: #fff; font-size: 20px; font-weight: 600; cursor: none;
+    transition: background .2s, color .2s; display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .qty-btn:hover { background: var(--orange); }
+  .qty-input {
+    flex: 1; background: none; border: none; text-align: center;
+    font-size: 18px; font-weight: 800; color: #fff; font-family: 'Be Vietnam Pro', sans-serif;
+    padding: 0; outline: none;
+  }
+
+  /* Variant select */
+  .variant-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .variant-btn {
+    background: rgba(255,255,255,.04); border: 1.5px solid var(--border);
+    border-radius: 10px; padding: 12px 16px; cursor: none;
+    transition: all .25s; text-align: left;
+  }
+  .variant-btn:hover { border-color: rgba(254,107,0,.5); }
+  .variant-btn.selected { border-color: var(--orange); background: var(--orange-dim); box-shadow: 0 0 0 3px rgba(254,107,0,.1); }
+  .variant-btn-name { font-size: 14px; font-weight: 700; color: #fff; }
+  .variant-btn-detail { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .variant-btn.selected .variant-btn-name { color: var(--orange); }
+
+  /* Submit */
+  .form-submit {
+    width: 100%; background: var(--orange); color: #fff; border: none;
+    border-radius: 12px; padding: 18px; font-size: 16px; font-weight: 800;
+    letter-spacing: .06em; text-transform: uppercase; cursor: none;
+    transition: all .3s; position: relative; overflow: hidden; margin-top: 8px;
+  }
+  .form-submit::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(255,255,255,.15) 0%, transparent 50%);
+    opacity: 0; transition: opacity .3s;
+  }
+  .form-submit:hover { transform: translateY(-3px); box-shadow: 0 16px 48px var(--orange-glow); }
+  .form-submit:hover::before { opacity: 1; }
+  .form-submit:active { transform: translateY(0); }
+  .form-submit.loading { pointer-events: none; opacity: .7; }
+
+  /* Success state */
+  .order-success {
+    display: none; text-align: center; padding: 24px 0;
+    animation: fadeSlideUp .5s ease both;
+  }
+  .order-success.show { display: block; }
+  .success-icon { font-size: 64px; animation: successPop .5s ease; }
+  @keyframes successPop { 0% { transform: scale(0); } 70% { transform: scale(1.2); } 100% { transform: scale(1); } }
+  .success-title { font-size: 24px; font-weight: 800; color: #fff; margin: 16px 0 8px; }
+  .success-sub { font-size: 15px; color: var(--muted); line-height: 1.7; }
+
+  /* Urgency bar */
+  .urgency-bar {
+    display: flex; align-items: center; gap: 10px; justify-content: center;
+    background: rgba(254,107,0,.1); border: 1px solid var(--border-orange);
+    border-radius: 10px; padding: 12px 20px; margin-bottom: 24px; font-size: 13px; font-weight: 700;
+  }
+  .urgency-pulse { width: 8px; height: 8px; background: var(--orange); border-radius: 50%; animation: blink 1s ease-in-out infinite; }
+  .urgency-bar span { color: var(--white); }
+  .urgency-bar strong { color: var(--orange); }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    .order-wrap { grid-template-columns: 1fr; gap: 40px; }
+  }
+    .hero-inner, .specs-wrap { grid-template-columns: 1fr; }
+    .hero-visual { order: -1; }
+    .features-grid, .usecases-grid, .reviews-grid { grid-template-columns: 1fr; }
+    .feat-card.large { grid-column: span 1; grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+    .nav-links, .nav-cta { display: none; }
+    .hero-stats { flex-wrap: wrap; gap: 16px; }
+    .cta-actions { flex-direction: column; align-items: center; }
+    .cta-trust { flex-direction: column; align-items: center; gap: 16px; }
+  }
+
+  /* Count-up animation */
+  .count-up { display: inline-block; }
+
+  /* Page load overlay */
+  #loader {
+    position: fixed; inset: 0; z-index: 9000;
+    background: var(--bg); display: flex; flex-direction: column; align-items: center; justify-content: center;
+    transition: opacity .5s, visibility .5s;
+  }
+  #loader.hidden { opacity: 0; visibility: hidden; }
+  .loader-logo { font-size: 32px; font-weight: 900; font-style: italic; color: #fff; letter-spacing: -.04em; overflow: hidden; }
+  .loader-logo span { color: var(--orange); }
+  .loader-bar-wrap { width: 200px; height: 2px; background: var(--border); border-radius: 2px; margin-top: 24px; overflow: hidden; }
+  .loader-bar { height: 100%; background: var(--orange); width: 0; animation: loaderFill 1.5s ease forwards; }
+  @keyframes loaderFill { to { width: 100%; } }
+  .loader-text { font-size: 11px; letter-spacing: .15em; text-transform: uppercase; color: var(--muted); margin-top: 12px; }
+</style>
+</head>
+<body>
+
+<!-- Loader -->
+<div id="loader">
+  <div class="loader-logo">EXTREME<span>FAN</span></div>
+  <div class="loader-bar-wrap"><div class="loader-bar"></div></div>
+  <div class="loader-text">Đang tải...</div>
+</div>
+
+<!-- Cursor -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">EXTREME<span>FAN</span></a>
+    <ul class="nav-links">
+      <li><a href="#features">Tính năng</a></li>
+      <li><a href="#specs">Thông số</a></li>
+      <li><a href="#reviews">Đánh giá</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+    <button class="nav-cta">Mua ngay →</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-orb orb1"></div>
+  <div class="hero-bg-orb orb2"></div>
+  <div class="hero-grid"></div>
+
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge">
+        <div class="hero-badge-dot"></div>
+        Mới 2024 · Công nghệ 3-trong-1
+      </div>
+      <h1 class="hero-title">
+        Mát lạnh<br>
+        <span class="accent">rảnh tay.</span><br>
+        Bất kể đâu.
+      </h1>
+      <p class="hero-sub">Quạt đeo thắt lưng siêu đa năng: làm mát tức thì · đèn SOS · sạc dự phòng khẩn cấp. Pin 10.000–15.000mAh, dùng liên tục đến 48 giờ.</p>
+      <div class="hero-actions">
+        <button class="btn-primary">Chọn Phiên Bản →</button>
+        <div class="hero-chip">
+          <span class="material-symbols-outlined">mode_fan</span>
+          Gió 28 km/h · 48h liên tục
+        </div>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-num"><span class="count-up" data-target="15000">0</span><span>mAh</span></div>
+          <div class="stat-label">Dung lượng pin</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <div class="stat-num"><span class="count-up" data-target="48">0</span><span>h</span></div>
+          <div class="stat-label">Thời gian dùng</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <div class="stat-num"><span class="count-up" data-target="28">0</span><span>km/h</span></div>
+          <div class="stat-label">Tốc độ gió</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="hero-img-wrap">
+        <img src="https://lh3.googleusercontent.com/aida/ADBb0uj8vCDkPKgGh0nznhgf6wMDZrobT3eHTlpoKLVcfm45xisRTh7T59onUYHQs8dDDmUY6k7IRZpmI66EMrs43V8Y2Tatsy9yfBVYDLb4_sWs0Voa32Y9mMIbAaPgd78F7rJ1ZK5tuW-wiC5nZl2yg1O5ENjQ9w924qDeqpSCJ6Ci5oEm9RTWKYJl79bCKbUAb939J_ZmWb9XD7OKmSHrTDqKQPPGHehHeYElrkpcxj4RmvYuusI69Ye04Be9URl5JSp3Wv7lklpVBk4" alt="EXTREME FAN">
+      </div>
+      <div class="badge-rotating">
+        <svg viewBox="0 0 100 100" width="100" height="100">
+          <defs>
+            <path id="circlePath" d="M 50,50 m -35,0 a 35,35 0 1,1 70,0 a 35,35 0 1,1 -70,0"/>
+          </defs>
+          <text fill="#fe6b00" font-size="11" font-family="Be Vietnam Pro" font-weight="700" letter-spacing="3">
+            <textPath href="#circlePath">EXTREME FAN · 3-IN-1 · 2024 · </textPath>
+          </text>
+        </svg>
+        <div class="badge-center">⚡<br>PRO</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-ind">
+    <span>Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track" id="marqueeTrack">
+    <div class="marquee-item">Làm Mát Tức Thì <div class="marquee-dot"></div></div>
+    <div class="marquee-item">Pin 15.000mAh <div class="marquee-dot"></div></div>
+    <div class="marquee-item">Đèn Pin SOS <div class="marquee-dot"></div></div>
+    <div class="marquee-item">Gió 28 km/h <div class="marquee-dot"></div></div>
+    <div class="marquee-item">48 Giờ Liên Tục <div class="marquee-dot"></div></div>
+    <div class="marquee-item">Sạc Type-C Nhanh <div class="marquee-dot"></div></div>
+    <div class="marquee-item">Bảo Hành 12 Tháng <div class="marquee-dot"></div></div>
+    <div class="marquee-item">Làm Mát Tức Thì <div class="marquee-dot"></div></div>
+    <div class="marquee-item">Pin 15.000mAh <div class="marquee-dot"></div></div>
+    <div class="marquee-item">Đèn Pin SOS <div class="marquee-dot"></div></div>
+    <div class="marquee-item">Gió 28 km/h <div class="marquee-dot"></div></div>
+    <div class="marquee-item">48 Giờ Liên Tục <div class="marquee-dot"></div></div>
+    <div class="marquee-item">Sạc Type-C Nhanh <div class="marquee-dot"></div></div>
+    <div class="marquee-item">Bảo Hành 12 Tháng <div class="marquee-dot"></div></div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="features-header">
+    <div class="section-label">Tính năng</div>
+    <h2 class="section-title">Sức mạnh<br>3-trong-1</h2>
+    <p class="section-sub">Một thiết bị thay thế ba: quạt làm mát, đèn pin khẩn cấp, và sạc dự phòng di động.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feat-card large">
+      <div>
+        <div class="feat-icon"><span class="material-symbols-outlined">mode_fan</span></div>
+        <div class="feat-title">Làm Mát Tức Thì</div>
+        <div class="feat-desc">Tốc độ gió 28km/h, motor không chổi than thế hệ mới. 3 cấp tốc độ, vận hành êm như gió trời. Thiết kế đeo thắt lưng rảnh cả hai tay.</div>
+        <div style="margin-top:24px; display:flex; gap:12px; flex-wrap:wrap;">
+          <div style="background:var(--orange-dim); border:1px solid var(--border-orange); padding:6px 14px; border-radius:999px; font-size:12px; font-weight:700; color:var(--orange);">28 km/h</div>
+          <div style="background:var(--orange-dim); border:1px solid var(--border-orange); padding:6px 14px; border-radius:999px; font-size:12px; font-weight:700; color:var(--orange);">3 cấp tốc độ</div>
+          <div style="background:var(--orange-dim); border:1px solid var(--border-orange); padding:6px 14px; border-radius:999px; font-size:12px; font-weight:700; color:var(--orange);">Motor không chổi than</div>
+        </div>
+      </div>
+      <div class="feat-visual">
+        <div style="font-size:120px; position:relative; z-index:1; animation: spin 8s linear infinite; display:inline-block;">🌀</div>
+      </div>
+    </div>
+
+    <div class="feat-card">
+      <div class="feat-icon"><span class="material-symbols-outlined">battery_charging_full</span></div>
+      <div class="feat-title">Sạc Dự Phòng</div>
+      <div class="feat-desc">Dung lượng khủng 10.000–15.000mAh. Cổng Type-C sạc nhanh 18W cho điện thoại, tai nghe, đồng hồ thông minh.</div>
+    </div>
+
+    <div class="feat-card">
+      <div class="feat-icon"><span class="material-symbols-outlined">flashlight_on</span></div>
+      <div class="feat-title">Đèn Pin SOS</div>
+      <div class="feat-desc">Độ sáng cao tích hợp. Chế độ nháy tín hiệu SOS chuẩn quốc tế cho các tình huống khẩn cấp ban đêm.</div>
+    </div>
+
+    <div class="feat-card">
+      <div class="feat-icon"><span class="material-symbols-outlined">shield</span></div>
+      <div class="feat-title">Chống Nước IPX4</div>
+      <div class="feat-desc">Chống bắn nước từ mọi hướng. Thoải mái sử dụng trong mưa nhẹ, hội chợ, và môi trường ẩm ướt.</div>
+    </div>
+
+    <div class="feat-card">
+      <div class="feat-icon"><span class="material-symbols-outlined">weight</span></div>
+      <div class="feat-title">Siêu Nhẹ 380g</div>
+      <div class="feat-desc">Chỉ 380 gram với dây đai ergonomic điều chỉnh được. Mang cả ngày không mỏi lưng, thiết kế vừa vặn mọi vóc dáng.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SPECS -->
+<section id="specs">
+  <div class="specs-wrap">
+    <div>
+      <div class="section-label">Thông số kỹ thuật</div>
+      <h2 class="section-title">Được thiết kế<br>để vượt trội</h2>
+      <div class="spec-list">
+        <div class="spec-item">
+          <div>
+            <div class="spec-key">Dung lượng pin</div>
+            <div class="spec-bar-wrap"><div class="spec-bar-fill" data-width="90"></div></div>
+          </div>
+          <div class="spec-val">10.000–15.000<span class="unit">mAh</span></div>
+        </div>
+        <div class="spec-item">
+          <div>
+            <div class="spec-key">Tốc độ gió tối đa</div>
+            <div class="spec-bar-wrap"><div class="spec-bar-fill" data-width="75"></div></div>
+          </div>
+          <div class="spec-val">28<span class="unit">km/h</span></div>
+        </div>
+        <div class="spec-item">
+          <div>
+            <div class="spec-key">Thời gian sử dụng</div>
+            <div class="spec-bar-wrap"><div class="spec-bar-fill" data-width="95"></div></div>
+          </div>
+          <div class="spec-val">48<span class="unit">giờ</span></div>
+        </div>
+        <div class="spec-item">
+          <div>
+            <div class="spec-key">Công suất sạc nhanh</div>
+            <div class="spec-bar-wrap"><div class="spec-bar-fill" data-width="60"></div></div>
+          </div>
+          <div class="spec-val">18<span class="unit">W</span></div>
+        </div>
+        <div class="spec-item">
+          <div>
+            <div class="spec-key">Trọng lượng</div>
+            <div class="spec-bar-wrap"><div class="spec-bar-fill" data-width="30"></div></div>
+          </div>
+          <div class="spec-val">380<span class="unit">g</span></div>
+        </div>
+        <div class="spec-item">
+          <div>
+            <div class="spec-key">Chống nước</div>
+            <div class="spec-bar-wrap"><div class="spec-bar-fill" data-width="50"></div></div>
+          </div>
+          <div class="spec-val">IPX4</div>
+        </div>
+      </div>
+    </div>
+    <div class="specs-visual">
+      <img class="specs-img" src="https://lh3.googleusercontent.com/aida/ADBb0uj8vCDkPKgGh0nznhgf6wMDZrobT3eHTlpoKLVcfm45xisRTh7T59onUYHQs8dDDmUY6k7IRZpmI66EMrs43V8Y2Tatsy9yfBVYDLb4_sWs0Voa32Y9mMIbAaPgd78F7rJ1ZK5tuW-wiC5nZl2yg1O5ENjQ9w924qDeqpSCJ6Ci5oEm9RTWKYJl79bCKbUAb939J_ZmWb9XD7OKmSHrTDqKQPPGHehHeYElrkpcxj4RmvYuusI69Ye04Be9URl5JSp3Wv7lklpVBk4" alt="EXTREME FAN specs">
+      <div class="specs-badge">
+        <div class="specs-badge-num">⭐ 4.9</div>
+        <div class="specs-badge-label">2.400+ đánh giá</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- USE CASES -->
+<section id="usecases">
+  <div class="usecases-header">
+    <div class="section-label">Ứng dụng thực tế</div>
+    <h2 class="section-title">Dành cho mọi<br>hoàn cảnh</h2>
+  </div>
+  <div class="usecases-grid">
+    <div class="usecase-card">
+      <div class="uc-bg uc-bg-1"></div>
+      <div class="uc-icon material-symbols-outlined">construction</div>
+      <div class="uc-content">
+        <div class="uc-label">Công trường</div>
+        <div class="uc-title">Lao động nặng ngoài trời</div>
+      </div>
+    </div>
+    <div class="usecase-card">
+      <div class="uc-bg uc-bg-2"></div>
+      <div class="uc-icon material-symbols-outlined">hiking</div>
+      <div class="uc-content">
+        <div class="uc-label">Dã ngoại</div>
+        <div class="uc-title">Leo núi & cắm trại</div>
+      </div>
+    </div>
+    <div class="usecase-card">
+      <div class="uc-bg uc-bg-3"></div>
+      <div class="uc-icon material-symbols-outlined">storefront</div>
+      <div class="uc-content">
+        <div class="uc-label">Kinh doanh</div>
+        <div class="uc-title">Chợ & hội chợ ngoài trời</div>
+      </div>
+    </div>
+    <div class="usecase-card">
+      <div class="uc-bg uc-bg-4"></div>
+      <div class="uc-icon material-symbols-outlined">sports_soccer</div>
+      <div class="uc-content">
+        <div class="uc-label">Thể thao</div>
+        <div class="uc-title">Tập luyện & sự kiện</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="reviews-header">
+    <div class="section-label">Đánh giá khách hàng</div>
+    <h2 class="section-title">Hơn 2.400 người<br>đã tin dùng</h2>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"Làm việc xây dựng suốt ngày ngoài trời, cái này cứu mình rất nhiều. Pin dùng từ sáng đến tối mà còn dư. Giá trị vô cùng!"</div>
+      <div class="review-author">
+        <div class="review-avatar">TH</div>
+        <div>
+          <div class="review-name">Trần Hùng</div>
+          <div class="review-role">Kỹ sư công trình · Hà Nội</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"Đi chợ bán hàng cả ngày mà không sợ nóng nữa. Thêm cái sạc dự phòng rất tiện, điện thoại lúc nào cũng đầy pin giao hàng."</div>
+      <div class="review-author">
+        <div class="review-avatar">NL</div>
+        <div>
+          <div class="review-name">Nguyễn Lan</div>
+          <div class="review-role">Tiểu thương · TP. HCM</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card">
+      <div class="review-stars">★★★★★</div>
+      <div class="review-text">"Đi leo núi Fansipan mà có cái này thật sự khác hẳn. Đèn pin SOS cũng dùng được khi đi trong rừng tối. Rất đáng mua!"</div>
+      <div class="review-author">
+        <div class="review-avatar">PD</div>
+        <div>
+          <div class="review-name">Phạm Dũng</div>
+          <div class="review-role">Phượt thủ · Lào Cai</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-inner">
+    <div class="section-label" style="text-align:center; margin-bottom:16px;">Ưu đãi có hạn</div>
+    <h2 class="cta-title">Sẵn sàng cho<br>mùa hè <span style="color:var(--orange)">này chưa?</span></h2>
+    <p class="cta-sub">Đặt ngay hôm nay, giao hàng trong 24–48h. Bảo hành 12 tháng chính hãng.</p>
+    <div class="cta-actions">
+      <button class="btn-primary" style="font-size:16px; padding:18px 48px;">Mua Ngay — Giao Nhanh 24h →</button>
+      <button class="btn-ghost">Xem chi tiết sản phẩm</button>
+    </div>
+    <div class="cta-trust">
+      <div class="trust-item"><span class="material-symbols-outlined">verified</span> Bảo hành 12 tháng</div>
+      <div class="trust-item"><span class="material-symbols-outlined">local_shipping</span> Giao hàng toàn quốc</div>
+      <div class="trust-item"><span class="material-symbols-outlined">autorenew</span> Đổi trả 30 ngày</div>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER FORM -->
+<section id="order">
+  <div class="order-wrap">
+    <div class="order-info">
+      <div class="section-label">Đặt hàng ngay</div>
+      <h2 class="section-title">Chỉ vài bước<br>là xong!</h2>
+      <p class="section-sub" style="margin-top:16px;">Điền thông tin, chúng tôi sẽ liên hệ xác nhận và giao hàng đến tay bạn trong 24–48 giờ.</p>
+      <div class="order-product-preview">
+        <div class="order-product-name">EXTREME FAN Pro</div>
+        <div class="order-product-sub">Quạt đeo thắt lưng 3-trong-1</div>
+        <div class="order-price-row">
+          <div class="order-price" id="displayPrice">490.000đ</div>
+          <div class="order-price-old">790.000đ</div>
+          <div class="order-price-badge">-38%</div>
+        </div>
+        <div class="order-perks">
+          <div class="order-perk"><span class="material-symbols-outlined">local_shipping</span> Miễn phí giao hàng toàn quốc</div>
+          <div class="order-perk"><span class="material-symbols-outlined">verified</span> Bảo hành 12 tháng chính hãng</div>
+          <div class="order-perk"><span class="material-symbols-outlined">autorenew</span> Đổi trả miễn phí trong 30 ngày</div>
+          <div class="order-perk"><span class="material-symbols-outlined">support_agent</span> Hỗ trợ 7/7 qua Zalo &amp; hotline</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="order-form-box">
+      <div class="urgency-bar">
+        <div class="urgency-pulse"></div>
+        <span>Còn <strong id="stockCount">47</strong> sản phẩm — ưu đãi kết thúc hôm nay!</span>
+      </div>
+      <div class="order-form-title">Thông tin đặt hàng</div>
+      <div class="order-form-sub">Điền đầy đủ thông tin để nhận hàng nhanh nhất</div>
+
+      <div id="orderFormFields">
+        <div class="form-group">
+          <label class="form-label">Họ và tên <span class="req">*</span></label>
+          <input class="form-input" id="fieldName" type="text" placeholder="Nguyễn Văn A" autocomplete="name">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Số điện thoại <span class="req">*</span></label>
+          <input class="form-input" id="fieldPhone" type="tel" placeholder="0912 345 678" autocomplete="tel">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Địa chỉ giao hàng <span class="req">*</span></label>
+          <input class="form-input" id="fieldAddress" type="text" placeholder="Số nhà, đường, phường/xã, quận/huyện, tỉnh/TP">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phiên bản</label>
+          <div class="variant-grid">
+            <button class="variant-btn selected" onclick="selectVariant(this, '10.000mAh', 490000)" type="button">
+              <div class="variant-btn-name">Lite</div>
+              <div class="variant-btn-detail">10.000mAh · 490.000đ</div>
+            </button>
+            <button class="variant-btn" onclick="selectVariant(this, '15.000mAh', 650000)" type="button">
+              <div class="variant-btn-name">Pro ⚡</div>
+              <div class="variant-btn-detail">15.000mAh · 650.000đ</div>
+            </button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Số lượng</label>
+          <div class="qty-wrap">
+            <button class="qty-btn" onclick="changeQty(-1)" type="button">−</button>
+            <input class="qty-input" id="fieldQty" type="number" value="1" min="1" max="99" readonly>
+            <button class="qty-btn" onclick="changeQty(1)" type="button">+</button>
+          </div>
+        </div>
+        <div style="background:rgba(254,107,0,.08); border:1px solid var(--border-orange); border-radius:10px; padding:16px 20px; margin-bottom:20px; display:flex; justify-content:space-between; align-items:center;">
+          <span style="font-size:14px; color:var(--muted); font-weight:600;">Tổng cộng</span>
+          <span style="font-size:24px; font-weight:900; color:var(--orange);" id="totalPrice">490.000đ</span>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Ghi chú (tùy chọn)</label>
+          <input class="form-input" id="fieldNote" type="text" placeholder="Giao giờ hành chính, gọi trước khi giao...">
+        </div>
+        <button class="form-submit" id="submitBtn" onclick="submitOrder()">
+          🛒 &nbsp;Đặt Hàng Ngay — Giao 24h
+        </button>
+        <div style="text-align:center; margin-top:14px; font-size:12px; color:#3a4455; font-weight:600; letter-spacing:.04em;">
+          🔒 Thông tin được bảo mật tuyệt đối · COD toàn quốc
+        </div>
+      </div>
+
+      <div class="order-success" id="orderSuccess">
+        <div class="success-icon">🎉</div>
+        <div class="success-title">Đặt hàng thành công!</div>
+        <div class="success-sub">Cảm ơn bạn đã tin tưởng EXTREME FAN.<br>Đội ngũ sẽ gọi xác nhận trong vòng <strong style="color:var(--orange)">30 phút</strong>.<br><br>Mã đơn hàng: <strong style="color:var(--orange)" id="orderCode"></strong></div>
+        <button class="form-submit" style="margin-top:24px; width:auto; padding:14px 32px; display:inline-block;" onclick="resetOrder()">Đặt thêm đơn</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="faq-wrap">
+    <div class="faq-header">
+      <div class="section-label">Câu hỏi thường gặp</div>
+      <h2 class="section-title">Giải đáp<br>thắc mắc</h2>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Pin có dùng được bao lâu ở cấp gió thấp nhất?
+        <span class="material-symbols-outlined">add</span>
+      </button>
+      <div class="faq-a">Ở cấp gió thấp nhất, EXTREME FAN có thể dùng liên tục đến 48 giờ với pin 15.000mAh. Ở cấp gió tối đa, thời gian sử dụng khoảng 16–20 giờ.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Có thể sạc điện thoại trong khi quạt đang chạy không?
+        <span class="material-symbols-outlined">add</span>
+      </button>
+      <div class="faq-a">Hoàn toàn có thể! EXTREME FAN hỗ trợ sạc đồng thời qua cổng Type-C với công suất 18W trong khi quạt vẫn hoạt động bình thường.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Thiết bị có chống nước không? Dùng được khi trời mưa không?
+        <span class="material-symbols-outlined">add</span>
+      </button>
+      <div class="faq-a">EXTREME FAN đạt chuẩn IPX4 — chống bắn nước từ mọi hướng. Bạn có thể dùng trong mưa nhẹ hoặc môi trường ẩm, nhưng không nên ngâm hoàn toàn trong nước.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Đai lưng có vừa với mọi kích cỡ không?
+        <span class="material-symbols-outlined">add</span>
+      </button>
+      <div class="faq-a">Dây đai ergonomic điều chỉnh được từ 60cm đến 130cm vòng bụng, phù hợp với đa số vóc dáng người Việt. Chất liệu thoáng khí, không gây khó chịu khi đeo lâu.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Chính sách bảo hành như thế nào?
+        <span class="material-symbols-outlined">add</span>
+      </button>
+      <div class="faq-a">Bảo hành 12 tháng chính hãng từ ngày mua. Đổi trả miễn phí trong 30 ngày nếu không hài lòng. Hỗ trợ kỹ thuật 7/7 qua hotline và Zalo.</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="footer">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">EXTREME<span>FAN</span></div>
+        <div class="footer-desc">Thiết kế cho người Việt năng động — đồng hành trong mọi môi trường làm việc và sinh hoạt.</div>
+      </div>
+      <div class="footer-col">
+        <h4>Sản phẩm</h4>
+        <a href="#">EXTREME FAN Pro</a>
+        <a href="#">EXTREME FAN Lite</a>
+        <a href="#">Phụ kiện</a>
+        <a href="#">Combo tiết kiệm</a>
+      </div>
+      <div class="footer-col">
+        <h4>Hỗ trợ</h4>
+        <a href="#">Bảo hành & đổi trả</a>
+        <a href="#">Trung tâm hỗ trợ</a>
+        <a href="#">Hướng dẫn sử dụng</a>
+        <a href="#">Liên hệ</a>
+      </div>
+      <div class="footer-col">
+        <h4>Công ty</h4>
+        <a href="#">Về chúng tôi</a>
+        <a href="#">Chính sách bảo mật</a>
+        <a href="#">Điều khoản dịch vụ</a>
+        <a href="#">Đại lý phân phối</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2024 Extreme Fan. Thiết kế cho sự bền bỉ.</div>
+      <div style="font-size:13px; color:#4a5568;">Made with ❤️ for Vietnam</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Loader
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      document.getElementById('loader').classList.add('hidden');
+    }, 1800);
+  });
+
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursor-ring');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.left = mx + 'px';
+    cursor.style.top = my + 'px';
+  });
+  function animRing() {
+    rx += (mx - rx) * 0.12;
+    ry += (my - ry) * 0.12;
+    ring.style.left = rx + 'px';
+    ring.style.top = ry + 'px';
+    requestAnimationFrame(animRing);
+  }
+  animRing();
+  document.querySelectorAll('a, button, [onclick]').forEach(el => {
+    el.addEventListener('mouseenter', () => {
+      cursor.style.width = '20px';
+      cursor.style.height = '20px';
+      ring.style.width = '60px';
+      ring.style.height = '60px';
+      ring.style.borderColor = 'rgba(254,107,0,.8)';
+    });
+    el.addEventListener('mouseleave', () => {
+      cursor.style.width = '12px';
+      cursor.style.height = '12px';
+      ring.style.width = '40px';
+      ring.style.height = '40px';
+      ring.style.borderColor = 'rgba(254,107,0,.5)';
+    });
+  });
+
+  // Count-up animation
+  function animateCount(el) {
+    const target = parseInt(el.dataset.target);
+    const duration = 2000;
+    const start = performance.now();
+    function step(now) {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.floor(eased * target).toLocaleString('vi');
+      if (progress < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const el = entry.target;
+        el.classList.add('visible');
+        // Trigger bar animations
+        el.querySelectorAll('.spec-bar-fill').forEach(bar => {
+          bar.style.width = bar.dataset.width + '%';
+        });
+        // Count-up
+        if (el.querySelector('.count-up')) {
+          el.querySelectorAll('.count-up').forEach(animateCount);
+        }
+        observer.unobserve(el);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  // Observe count-ups in hero
+  document.querySelectorAll('.hero-stats .count-up').forEach(el => {
+    // trigger after loader hides
+    setTimeout(() => animateCount(el), 2000);
+  });
+
+  document.querySelectorAll('.feat-card, .spec-item, .usecase-card, .review-card').forEach(el => {
+    observer.observe(el);
+  });
+
+  // Stagger cards
+  document.querySelectorAll('.feat-card').forEach((el, i) => {
+    el.style.animationDelay = (i * 0.1) + 's';
+  });
+  document.querySelectorAll('.review-card').forEach((el, i) => {
+    el.style.animationDelay = (i * 0.1) + 's';
+  });
+  document.querySelectorAll('.usecase-card').forEach((el, i) => {
+    el.style.transitionDelay = (i * 0.1) + 's';
+  });
+  document.querySelectorAll('.spec-item').forEach((el, i) => {
+    el.style.transitionDelay = (i * 0.08) + 's';
+  });
+
+  // FAQ
+  function toggleFaq(btn) {
+    const ans = btn.nextElementSibling;
+    btn.classList.toggle('open');
+    ans.classList.toggle('open');
+  }
+
+  // ── ORDER FORM ──
+  let unitPrice = 490000;
+  let qty = 1;
+
+  function formatVND(n) {
+    return n.toLocaleString('vi-VN') + 'đ';
+  }
+
+  function updateTotal() {
+    document.getElementById('totalPrice').textContent = formatVND(unitPrice * qty);
+    document.getElementById('displayPrice').textContent = formatVND(unitPrice);
+  }
+
+  function changeQty(delta) {
+    qty = Math.max(1, Math.min(99, qty + delta));
+    document.getElementById('fieldQty').value = qty;
+    // Animate total
+    const el = document.getElementById('totalPrice');
+    el.style.transform = 'scale(1.15)';
+    el.style.transition = 'transform .15s';
+    setTimeout(() => { el.style.transform = 'scale(1)'; }, 150);
+    updateTotal();
+    // Decrease stock counter for fun
+    const sc = document.getElementById('stockCount');
+    const cur = parseInt(sc.textContent);
+    if (cur > 1) sc.textContent = cur - (delta > 0 ? 1 : 0);
+  }
+
+  function selectVariant(btn, label, price) {
+    document.querySelectorAll('.variant-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+    unitPrice = price;
+    updateTotal();
+  }
+
+  function validatePhone(p) { return /^(0|\+84)[0-9]{8,10}$/.test(p.replace(/\s/g, '')); }
+
+  function shakeField(id) {
+    const el = document.getElementById(id);
+    el.style.borderColor = '#ff4444';
+    el.style.animation = 'shake .4s ease';
+    el.style.boxShadow = '0 0 0 3px rgba(255,68,68,.2)';
+    setTimeout(() => {
+      el.style.animation = '';
+      el.style.borderColor = '';
+      el.style.boxShadow = '';
+    }, 600);
+  }
+
+  function submitOrder() {
+    const name = document.getElementById('fieldName').value.trim();
+    const phone = document.getElementById('fieldPhone').value.trim();
+    const address = document.getElementById('fieldAddress').value.trim();
+    let valid = true;
+
+    if (!name) { shakeField('fieldName'); valid = false; }
+    if (!phone || !validatePhone(phone)) { shakeField('fieldPhone'); valid = false; }
+    if (!address) { shakeField('fieldAddress'); valid = false; }
+    if (!valid) return;
+
+    const btn = document.getElementById('submitBtn');
+    btn.textContent = '⏳  Đang xử lý...';
+    btn.classList.add('loading');
+
+    setTimeout(() => {
+      const code = 'EF' + Date.now().toString().slice(-6);
+      document.getElementById('orderCode').textContent = code;
+      document.getElementById('orderFormFields').style.display = 'none';
+      const success = document.getElementById('orderSuccess');
+      success.classList.add('show');
+      // Confetti burst
+      confettiBurst();
+    }, 1800);
+  }
+
+  function resetOrder() {
+    document.getElementById('orderFormFields').style.display = 'block';
+    document.getElementById('orderSuccess').classList.remove('show');
+    document.getElementById('fieldName').value = '';
+    document.getElementById('fieldPhone').value = '';
+    document.getElementById('fieldAddress').value = '';
+    document.getElementById('fieldNote').value = '';
+    document.getElementById('fieldQty').value = 1;
+    qty = 1; unitPrice = 490000; updateTotal();
+    const btn = document.getElementById('submitBtn');
+    btn.textContent = '🛒  Đặt Hàng Ngay — Giao 24h';
+    btn.classList.remove('loading');
+    document.querySelectorAll('.variant-btn').forEach((b,i) => b.classList.toggle('selected', i===0));
+  }
+
+  function confettiBurst() {
+    const colors = ['#fe6b00','#ffb300','#fff','#ff6b6b','#4ecdc4'];
+    for (let i = 0; i < 60; i++) {
+      const el = document.createElement('div');
+      el.style.cssText = `position:fixed;width:8px;height:8px;background:${colors[i%colors.length]};
+        border-radius:${Math.random()>0.5?'50%':'2px'};pointer-events:none;z-index:9999;
+        left:${Math.random()*100}vw;top:${Math.random()*40+30}vh;opacity:1;
+        transition:transform ${1+Math.random()*1.5}s ease,opacity ${1+Math.random()}s ease;`;
+      document.body.appendChild(el);
+      setTimeout(() => {
+        el.style.transform = `translate(${(Math.random()-0.5)*300}px,${200+Math.random()*300}px) rotate(${Math.random()*720}deg)`;
+        el.style.opacity = '0';
+      }, 50);
+      setTimeout(() => el.remove(), 3000);
+    }
+  }
+
+  // Shake keyframe
+  const shakeStyle = document.createElement('style');
+  shakeStyle.textContent = `@keyframes shake { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-6px)} 40%{transform:translateX(6px)} 60%{transform:translateX(-4px)} 80%{transform:translateX(4px)} }`;
+  document.head.appendChild(shakeStyle);
+
+  // Nav scroll style
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    if (window.scrollY > 60) {
+      nav.style.background = 'rgba(8,12,20,0.95)';
+    } else {
+      nav.style.background = 'rgba(8,12,20,0.6)';
+    }
+  });
+</script>
+</body>
+</html>
